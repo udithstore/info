@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDITH FF INFO</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:#111827;padding:25px;border-radius:20px;width:320px;text-align:center;box-shadow:0 0 20px rgba(0,255,200,.3)}
+h1{color:#00ffcc}
+input{width:100%;padding:12px;border:none;border-radius:10px;margin-bottom:15px;font-size:16px}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#00ffcc;color:#000;font-weight:bold;font-size:16px}
+.result{margin-top:20px;text-align:left;background:#1f2937;padding:15px;border-radius:15px;display:none}
+.loading{margin-top:15px;display:none;color:#00ffcc}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🔥 UDITH FF INFO</h1>
+<input type="number" id="uid" placeholder="Enter Free Fire UID">
+<button onclick="getInfo()">Search</button>
+<div class="loading" id="loading">Loading...</div>
+<div class="result" id="result"></div>
+</div>
+<script>
+async function getInfo(){
+ const uid=document.getElementById('uid').value.trim();
+ const result=document.getElementById('result');
+ const loading=document.getElementById('loading');
+ if(!uid){alert('UID enter karanna');return;}
+ result.style.display='none';
+ loading.style.display='block';
+ try{
+   const res=await fetch(`https://info.sumitdigitalskill.site/info?uid=${uid}`);
+   const data=await res.json();
+   loading.style.display='none';
+   result.innerHTML=`
+   <p><b>Nickname:</b> ${data.nickname||'N/A'}</p>
+   <p><b>UID:</b> ${data.uid||uid}</p>
+   <p><b>Level:</b> ${data.level||'N/A'}</p>
+   <p><b>Region:</b> ${data.region||'N/A'}</p>
+   <p><b>Likes:</b> ${data.likes||'N/A'}</p>`;
+   result.style.display='block';
+ }catch(e){
+   loading.style.display='none';
+   result.innerHTML='❌ Failed to fetch player info';
+   result.style.display='block';
+ }
+}
+</script>
+</body>
+</html>
